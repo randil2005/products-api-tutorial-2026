@@ -4,6 +4,7 @@
 ```mermaid
 classDiagram
     class Product {
+        <<abstract>>
         -Long id
         -String name
         -double price
@@ -15,26 +16,42 @@ classDiagram
         +setId(Long id) void
         +setName(String name) void
         +setPrice(double price) void
+        +getSummary()* String
+    }
+
+    class Discountable {
+        <<interface>>
+        +applyDiscount(double rate) void
+        +getDiscountedPrice() double
     }
 
     class DigitalProduct {
-        -String downloadUrl
+        -String downloadURL
         -double fileSizeMB
+        -double discountedPrice
         +DigitalProduct()
-        +DigitalProduct(Long id, String name, double price, String downloadUrl, double fileSizeMB)
-        +getDownloadUrl() String
+        +getDownloadURL() String
         +getFileSizeMB() double
+        +getSummary() String
+        +applyDiscount(double rate) void
+        +getDiscountedPrice() double
     }
 
     class PhysicalProduct {
         -double weightKg
         -String dimensions
+        -double discountedPrice
         +PhysicalProduct()
-        +PhysicalProduct(Long id, String name, double price, double weightKg, String dimensions)
         +getWeightKg() double
         +getDimensions() String
+        +getSummary() String
+        +applyDiscount(double rate) void
+        +getDiscountedPrice() double
     }
 
     Product <|-- DigitalProduct
     Product <|-- PhysicalProduct
+
+    Discountable <|.. DigitalProduct
+    Discountable <|.. PhysicalProduct
 ```

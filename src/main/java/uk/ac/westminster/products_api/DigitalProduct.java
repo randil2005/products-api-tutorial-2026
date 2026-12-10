@@ -1,22 +1,46 @@
+
 package uk.ac.westminster.products_api;
 
-public class DigitalProduct extends Product {
+public class DigitalProduct extends Product implements Discountable {
+
     private String downloadURL;
     private double fileSizeMB;
+    private double discountedPrice;
 
-    public DigitalProduct(Long id, String name, double price,String url,double size) {
-        //super(id,name, price);
-        this.downloadURL = url;
-        this.fileSizeMB = size;
-
-    }
-    public String getDownloadURL(){
-        return this.downloadURL;
-
+    public DigitalProduct() {
     }
 
-    public double getFileSizeMB(){
-        return this.fileSizeMB;
+    public DigitalProduct(Long id, String name, double price,
+                          String downloadURL, double fileSizeMB) {
+
+        super(id, name, price);
+
+        this.downloadURL = downloadURL;
+        this.fileSizeMB = fileSizeMB;
+        this.discountedPrice = price;
     }
 
+    public String getDownloadURL() {
+        return downloadURL;
+    }
+
+    public double getFileSizeMB() {
+        return fileSizeMB;
+    }
+
+    @Override
+    public String getSummary() {
+        return "Digital: " + getName()
+                + " | Download: " + downloadURL;
+    }
+
+    @Override
+    public void applyDiscount(double rate) {
+        this.discountedPrice = getPrice() * (1 - rate);
+    }
+
+    @Override
+    public double getDiscountedPrice() {
+        return discountedPrice;
+    }
 }
