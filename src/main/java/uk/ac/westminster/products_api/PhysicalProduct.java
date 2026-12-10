@@ -8,7 +8,9 @@ public class PhysicalProduct extends Product implements Discountable {
 
     private double weightKg;
     private String dimensions;
+
     private double discountedPrice;
+
 
     public PhysicalProduct() {
     }
@@ -36,6 +38,8 @@ public class PhysicalProduct extends Product implements Discountable {
         return "Physical: " + getName()
                 + " | Weight: " + weightKg + " kg";
     }
+
+
 
     @Override
     public void applyDiscount(double rate) {

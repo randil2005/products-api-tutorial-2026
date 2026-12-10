@@ -3,6 +3,7 @@
 
 ```mermaid
 classDiagram
+
     class Product {
         <<abstract>>
         -Long id
@@ -24,6 +25,8 @@ classDiagram
         +applyDiscount(double rate) void
         +getDiscountedPrice() double
     }
+
+
 
     class DigitalProduct {
         -String downloadURL

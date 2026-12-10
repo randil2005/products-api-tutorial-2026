@@ -29,9 +29,8 @@ public class DigitalProduct extends Product implements Discountable {
     }
 
     @Override
-    public String getSummary() {
-        return "Digital: " + getName()
-                + " | Download: " + downloadURL;
+    public double getPrice() {
+        return super.getPrice();
     }
 
     @Override
@@ -40,7 +39,14 @@ public class DigitalProduct extends Product implements Discountable {
     }
 
     @Override
+    public String getSummary() {
+        return "Digital: " + getName()
+                + " | Download: " + downloadURL;
+    }
+
+    @Override
     public double getDiscountedPrice() {
         return discountedPrice;
     }
+
 }

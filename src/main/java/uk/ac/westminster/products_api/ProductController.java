@@ -12,16 +12,20 @@ public class ProductController {
     @Autowired
     private ProductService productService;
 
+
+
     @RequestMapping("/products")
 
 
     @GetMapping("/products")
     public List<Product> getAllProducts() {
+
         return productService.getAllProducts();
     }
 
     @GetMapping("/products/{id}")
     public Product getProductById(@PathVariable Long id) {
+
         return productService.getProductById(id).orElse(null);
     }
 
@@ -29,6 +33,7 @@ public class ProductController {
     public Product addProduct(@RequestBody DigitalProduct product) {
         return productService.addProduct(product);
     }
+
     @DeleteMapping("/products/{id}")
     public void deleteProduct(@PathVariable Long id) {
         productService.deleteProduct(id);
@@ -37,6 +42,7 @@ public class ProductController {
 
     @GetMapping("/products/summaries")
     public List<String> getSummaries() {
+
         return productService.getAllSummaries();
     }
 
