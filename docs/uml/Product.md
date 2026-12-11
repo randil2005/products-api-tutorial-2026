@@ -4,57 +4,41 @@
 ```mermaid
 classDiagram
 
-    class Product {
-        <<abstract>>
-        -Long id
-        -String name
-        -double price
-        +Product()
-        +Product(Long id, String name, double price)
-        +getId() Long
-        +getName() String
-        +getPrice() double
-        +setId(Long id) void
-        +setName(String name) void
-        +setPrice(double price) void
-        +getSummary()* String
+
+    class ProductController {
+        -ProductService productService
+    }
+    class ProductService {
+        -ProductRepository repository
+        +getAllProducts() List~Product~
+        +findById(Long id) Product
+        +addProduct(Product product) Product
+        +deleteProduct(Long id) void
     }
 
-    class Discountable {
+    class ProductRepository {
         <<interface>>
-        +applyDiscount(double rate) void
-        +getDiscountedPrice() double
+        +findAll() List~Product~
+        +findById(Long id) Optional~Product~
+        +save(Product product) Product
+        +delete(Long id) void
+    }
+
+    class InMemoryProductRepository {
+        -Map~Long, Product~ store
+        -Long nextId
+        +findAll() List~Product~
+        +findById(Long id) Optional~Product~
+        +save(Product product) Product
+        +delete(Long id) void
     }
 
 
 
-    class DigitalProduct {
-        -String downloadURL
-        -double fileSizeMB
-        -double discountedPrice
-        +DigitalProduct()
-        +getDownloadURL() String
-        +getFileSizeMB() double
-        +getSummary() String
-        +applyDiscount(double rate) void
-        +getDiscountedPrice() double
-    }
+    ProductRepository <|.. InMemoryProductRepository
+    ProductController ..> ProductService
+    ProductService ..> ProductRepository
 
-    class PhysicalProduct {
-        -double weightKg
-        -String dimensions
-        -double discountedPrice
-        +PhysicalProduct()
-        +getWeightKg() double
-        +getDimensions() String
-        +getSummary() String
-        +applyDiscount(double rate) void
-        +getDiscountedPrice() double
-    }
 
-    Product <|-- DigitalProduct
-    Product <|-- PhysicalProduct
 
-    Discountable <|.. DigitalProduct
-    Discountable <|.. PhysicalProduct
-```
+    
